@@ -1,7 +1,7 @@
 name: educational-model-deployment
 services:
   wine-lab:
-    image: educational-model-deployment-wine:1.0.0
+    image: educational-model-deployment-wine:1.0.1
     build: .
     ports:
       - "127.0.0.1:8513:8501"

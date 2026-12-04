@@ -52,11 +52,11 @@ docker compose -p educational-model-deployment down --remove-orphans --volumes
 
 ## Загрузка готового образа
 
-В GitHub Releases опубликован `educational-wine-1.0.0.tar.gz` и файл SHA256. Это **сохранённый Docker-образ**, не только Dockerfile.
+В GitHub Releases опубликован `educational-wine-1.0.1.tar.gz` и файл SHA256. Это **сохранённый Docker-образ**, не только Dockerfile.
 
 ```bash
 # Проверить SHA256 любым штатным инструментом перед загрузкой.
-docker load -i educational-wine-1.0.0.tar.gz
+docker load -i educational-wine-1.0.1.tar.gz
 docker compose up -d --no-build --wait
 ```
 
