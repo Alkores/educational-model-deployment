@@ -1,0 +1,12 @@
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+.pytest_cache/
+.venv/
+*.log
+*.tar
+*.tar.gz
+.streamlit/secrets.toml
+screenshots/
