@@ -1,0 +1,6 @@
+region,train_n,validation_n,global_validation_mae,expert_validation_mae,route,reason
+<1H OCEAN,5481,1827,34173.84995849051,31948.220147899985,expert_0,Validation MAE gate: expert must improve global MAE by 1% or more
+INLAND,3931,1310,25856.472536379344,23471.995256930037,expert_1,Validation MAE gate: expert must improve global MAE by 1% or more
+ISLAND,3,1,169155.75131766387,,global,Too few observations to validate a regional expert
+NEAR BAY,1374,458,40280.76051883598,35407.26763003059,expert_3,Validation MAE gate: expert must improve global MAE by 1% or more
+NEAR OCEAN,1595,532,39667.00016466468,38464.01219272586,expert_4,Validation MAE gate: expert must improve global MAE by 1% or more

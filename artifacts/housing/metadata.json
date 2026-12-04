@@ -1,0 +1,99 @@
+{
+  "educational": true,
+  "dataset_url": "https://www.kaggle.com/datasets/camnugent/california-housing-prices",
+  "origin": "California housing districts, 1990 census; target is district median value, not a current individual-house appraisal",
+  "sha256_source_csv": "8a3727f4cf54ac1a327f69b1d5b4db54c5834ea81c6e4efc0d163300022a685e",
+  "n_rows": 20640,
+  "features": [
+    "longitude",
+    "latitude",
+    "housing_median_age",
+    "total_rooms",
+    "total_bedrooms",
+    "population",
+    "households",
+    "median_income",
+    "ocean_proximity"
+  ],
+  "numeric_features": [
+    "longitude",
+    "latitude",
+    "housing_median_age",
+    "total_rooms",
+    "total_bedrooms",
+    "population",
+    "households",
+    "median_income"
+  ],
+  "target": "median_house_value",
+  "group_feature": "ocean_proximity",
+  "seed": 42,
+  "split_sizes": {
+    "train": 12384,
+    "validation": 4128,
+    "test": 4128
+  },
+  "routing_rule": "Global prediction first; replace with region expert only when expert validation MAE is at least 1% lower. ISLAND has insufficient training/validation examples and uses global. Routing is frozen before test.",
+  "routes": {
+    "<1H OCEAN": "expert_0",
+    "INLAND": "expert_1",
+    "ISLAND": "global",
+    "NEAR BAY": "expert_3",
+    "NEAR OCEAN": "expert_4"
+  },
+  "test_global": {
+    "mae": 32341.153344760005,
+    "rmse": 49136.411248340715,
+    "r2": 0.8202590350630172
+  },
+  "test_cascade": {
+    "mae": 30212.826920477368,
+    "rmse": 46278.899217331105,
+    "r2": 0.8405567120195734
+  },
+  "training_ranges": {
+    "longitude": {
+      "min": -124.35,
+      "max": -114.47,
+      "median": -118.49
+    },
+    "latitude": {
+      "min": 32.55,
+      "max": 41.95,
+      "median": 34.25
+    },
+    "housing_median_age": {
+      "min": 1.0,
+      "max": 52.0,
+      "median": 29.0
+    },
+    "total_rooms": {
+      "min": 6.0,
+      "max": 39320.0,
+      "median": 2114.0
+    },
+    "total_bedrooms": {
+      "min": 2.0,
+      "max": 6445.0,
+      "median": 434.0
+    },
+    "population": {
+      "min": 3.0,
+      "max": 35682.0,
+      "median": 1160.0
+    },
+    "households": {
+      "min": 2.0,
+      "max": 6082.0,
+      "median": 408.0
+    },
+    "median_income": {
+      "min": 0.4999,
+      "max": 15.0001,
+      "median": 3.54085
+    }
+  },
+  "source_missing_total_bedrooms": 207,
+  "target_capped_at": 500001.0,
+  "notice": "Historical USD, 1990 district-level observations; ceiling censoring at 500001. Random split is not a spatial generalization evaluation."
+}

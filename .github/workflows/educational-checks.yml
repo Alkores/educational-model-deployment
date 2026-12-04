@@ -12,6 +12,6 @@ jobs:
           python-version: '3.13'
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - run: python -m unittest -v test_app
+      - run: python -m unittest -v test_app test_housing
       - run: docker compose config --quiet
       - run: docker compose build

@@ -1,6 +1,6 @@
 FROM python:3.13-slim
-LABEL org.opencontainers.image.title="Educational Wine ML Lab" \
-      org.opencontainers.image.description="Учебный проект: Streamlit inference for three pretrained UCI Wine models. Not for production." \
+LABEL org.opencontainers.image.title="Educational Wine and Housing ML Labs" \
+      org.opencontainers.image.description="Учебные практики 11–13: Wine inference and regional housing cascade. Not for production." \
       org.opencontainers.image.source="https://github.com/Alkores/educational-model-deployment" \
       org.opencontainers.image.licenses="MIT" \
       io.educational.project="model-deployment-course"
@@ -8,7 +8,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 STREAMLIT_BR
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt && useradd --create-home --uid 10001 student
-COPY --chown=student:student app.py inference.py sample.csv ./
+COPY --chown=student:student app.py inference.py sample.csv housing_app.py housing_inference.py housing_sample.csv ./
 COPY --chown=student:student artifacts ./artifacts
 COPY --chown=student:student .streamlit/config.toml ./.streamlit/config.toml
 USER student
