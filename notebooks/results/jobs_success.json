@@ -1,0 +1,26 @@
+{
+  "job_id": "bt1p9g344r9to9cb8kp2",
+  "job_name": "educational-pr14-pr15-fixed-20261204-163847",
+  "project_id": "bt1qradq2bhc0g3u8fm7",
+  "status": "SUCCESS",
+  "created_at": "2026-12-04T13:38:49.288000",
+  "finished_at": "2026-12-04T13:43:51.948000",
+  "data_expires_at": "2026-12-05T13:39:35.103000",
+  "execution_id": "8068b3a4-1c4e-4fde-b6d7-a9b1d35b616f",
+  "receipt": {
+    "execution_id": "8068b3a4-1c4e-4fde-b6d7-a9b1d35b616f",
+    "completed_at_utc": "2026-12-04T13:43:31.404544+00:00",
+    "executor": "nbclient inside Yandex DataSphere Jobs CPU c1.4",
+    "project": "lecture10",
+    "python": "3.11.13",
+    "practices": [
+      14,
+      15
+    ],
+    "status": "SUCCESS",
+    "real_kernel_outputs": true
+  },
+  "only_cpu_c1_4": true,
+  "browser_used": false,
+  "compute_released_on_completion": true
+}

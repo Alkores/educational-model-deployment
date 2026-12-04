@@ -1,42 +1,61 @@
-# Учебные практики 14–15: воспроизведение в DataSphere
+# Учебные практики 14–15: запуск через DataSphere Jobs CLI
 
-Эти ноутбуки предназначены для настоящего выполнения в Yandex DataSphere на CPU c1.4. Локальный запуск не заменяет облачное выполнение. В исходниках нет секретов и подписанных URL.
+Это реальные облачные вычисления на **одной CPU c1.4**, без управления браузером. Стандартный `nbclient` последовательно выполняет два ноутбука внутри задания DataSphere и сохраняет настоящие `execution_count` и `outputs`. Выводы не восстанавливаются из JSON. В выполненном ноутбуке 15 есть таблица, два изображения и Markdown-вывод о выборе модели и ничьей.
 
 ## Подготовка
 
-1. Авторизовать официальный `yc` CLI в своём аккаунте, выбрать доступный проект DataSphere и свой бакет Object Storage. Не отправлять чужие ключи или credentials в ноутбук.
-2. Получить CSV из официальной поставки scikit-learn (реальные UCI Wine):
+Нужны авторизованный `yc` и отдельный официальный DataSphere CLI (`datasphere==0.10.0`, рекомендуется отдельное Python-окружение). `datasphere` использует профиль `yc`; токены в код вставлять не нужно.
+
+Данные — реальные UCI Wine из официальной поставки scikit-learn:
 
 ```bash
 python -c "from sklearn.datasets import load_wine; load_wine(as_frame=True).frame.to_csv('wine.csv', index=False)"
 yc storage s3api put-object --bucket YOUR_BUCKET --key educational-model-deployment/course/data/wine.csv --body wine.csv --content-type text/csv
 ```
 
-3. В обоих ноутбуках изменить `DATA_URL`, если бакет/префикс отличаются от учебного примера. Если используется не lecture10, обновить имя проекта в `execution_environment` и описании ноутбука. Для публичного учебного CSV возможен обычный GET. Для приватных данных используйте собственный разрешённый способ чтения; не делайте личные данные публичными.
-4. Сгенерировать одночасовые PUT URL для семи файлов результатов и двух выполненных ноутбуков (девять конкретных ключей):
+В исходных ноутбуках `educational_pr14_datasphere.ipynb` и `educational_pr15_datasphere.ipynb` изменить `DATA_URL`, если бакет/префикс отличаются. Для другого проекта обновить его имя в метаданных. Не делайте личные данные публичными: здесь публичны только учебные UCI Wine и обезличенные результаты.
+
+Загрузить исходники и создать приватные одночасовые разрешения на запись ровно девяти результатов:
 
 ```bash
-python notebooks/generate_upload_config.py --bucket YOUR_BUCKET --prefix educational-model-deployment/course
+# Из корня репозитория:
+yc storage s3api put-object --bucket YOUR_BUCKET --key educational-model-deployment/course/pr14/source.ipynb --body notebooks/educational_pr14_datasphere.ipynb
+yc storage s3api put-object --bucket YOUR_BUCKET --key educational-model-deployment/course/pr15/source.ipynb --body notebooks/educational_pr15_datasphere.ipynb
+cd notebooks
+python generate_upload_config.py --bucket YOUR_BUCKET --prefix educational-model-deployment/course
 ```
 
-Полученный `educational_model_deployment_runtime.json` — **временные секретные разрешения на запись**, не учебный результат. Он игнорируется Git. Не публиковать, не включать в ZIP сдачи, не открывать в notebook-ячейке с выводом содержимого.
+`educational_model_deployment_runtime.json` — **временные разрешения на запись**, не результат работы. Файл игнорируется Git. Не публиковать и не включать в ZIP. Команды генерации не печатают подписанные URL.
 
-## Выполнение
+## Запуск и получение результатов
 
-Для повторного прогона с автоматическим экспортом загрузить в `/project` `educational_datasphere_runner.ipynb` и приватный runtime JSON. Исходники двух практик должны быть загружены в учебный S3-префикс как `pr14/source.ipynb` и `pr15/source.ipynb`. Выбрать **c1.4, без GPU** и выполнить runner.
+Из каталога `notebooks`, где находятся `job.yaml`, исходники runner и приватный runtime:
 
-Runner использует стандартный nbclient и preinstalled python3 kernel **внутри этой DataSphere ВМ**, последовательно выполняя оба ноутбука. В `pr14/executed.ipynb` и `pr15/executed.ipynb` отправляются настоящие outputs/execution_count, полученные от живых ядер, а не восстановленные из JSON метрик. Версии и execution_id сохраняются в результатах. В практику 15 добавляется Markdown-вывод по фактическим результатам, включая трактовку ничьей. Перед выгрузкой проверяется отсутствие подписанных URL; после неё runtime JSON удаляется. Runner не устанавливает пакеты и останавливается, если требуемые nbclient/nbformat или kernel недоступны.
+```bash
+datasphere --profile default project job execute -p YOUR_PROJECT_ID -c job.yaml --async -o launch.json
+# Взять job_id из launch.json:
+datasphere --profile default project job get --id JOB_ID --format json
+datasphere --profile default project job set-data-ttl --id JOB_ID --days 1
+# Только после SUCCESS:
+datasphere --profile default project job download-files --id JOB_ID --with-logs --output-dir downloaded
+```
 
-Обычный интерактивный вариант также возможен: загрузить два исходных .ipynb и runtime JSON в `/project`, выполнить сначала 14, затем 15 и самостоятельно экспортировать выполненные экземпляры. Только наличие исходника без outputs не считается подтверждением выполненного прогона.
+Если команда `datasphere` не в PATH, указать полный путь к executable своего окружения. Перед новым запуском изменить name в job.yaml на уникальное имя.
 
-Альтернатива загрузке runtime-файла: ввести JSON в скрытое приглашение getpass. При истечении часа сгенерировать новый runtime, не продлевать старые разрешения бесконечно.
+В конфигурации разрешена **только c1.4**, без GPU, расширенных дисков и подключения чужого хранилища проекта. Python 3.11 и зависимости заданы явно в `job_requirements.txt`. IPython 8.30.0 закреплён для совместимости с Matplotlib 3.8.4. У процесса предел 540 секунд; при завершении задания вычислительные ресурсы Jobs освобождаются автоматически. Время подготовки окружения контролируется отдельно статусом задания; зависшее задание можно отменить `datasphere project job cancel --id JOB_ID`.
 
-После завершения сохранить ноутбуки и **остановить платные ВМ**. Временный runtime удалить и на своём ПК. Итоговые модели не загружать из недоверенных источников: joblib использует pickle; версия sklearn должна соответствовать среде обучения.
+`job_entrypoint.py` создаёт приватную рабочую копию runtime и запускает `cloud_runner.py`. Runner читает исходники из Object Storage, исполняет их живыми ядрами, проверяет единый execution_id и отсутствие ошибок/секретов, добавляет вывод к практике 15 и выгружает выполненные ноутбуки обратно в S3. В `outputs` задания перечислены два `.ipynb`, квитанция выполнения и семь ML-артефактов; CLI скачивает эти файлы штатным способом.
 
-## Эксперимент и ограничения
+## Безопасность и хранение
 
-178 наблюдений, 13 признаков, три сорта; train/test 133/45, stratify, seed=42. Практика 14 — LogisticRegression со StandardScaler. Практика 15 — LogisticRegression, SVC, RandomForestClassifier; одна и та же выборка для сравнения, macro-F1 как основная метрика, accuracy и balanced accuracy дополнительно. Два графика — качество и время fit.
+Рабочая копия runtime удаляется после выполнения; локальный исходный runtime удалить вручную после получения результатов. Сервис Jobs может сохранять входной файл в своём кэше до срока TTL, поэтому установлен 1 день, а сами URL истекают через 1 час. Кэш/логи/входные данные не являются публичными материалами сдачи. В репозиторий попадают только проверенные выполненные ноутбуки без секретов.
 
-Если победитель выбирается по общему holdout, этот holdout не является независимой финальной оценкой после выбора. Равные метрики разрешаются алфавитным именем; это не свидетельство превосходства. Малый набор и единственное разбиение не доказывают устойчивость результатов.
+Joblib использует pickle: не загружать модели из недоверенных источников, учитывать версии sklearn. Чтобы просто просмотреть выполненные ноутбуки, повторно запускать вычисления не требуется.
 
-Источник: UCI Wine, https://doi.org/10.24432/C5PC7J , CC BY 4.0. Только учебное использование; не для production.
+## Методика и ограничения
+
+178 наблюдений, 13 признаков, три сорта; train/test 133/45, stratify, seed=42. Практика 14 — LogisticRegression со StandardScaler. Практика 15 — LogisticRegression, SVC, RandomForestClassifier; одинаковая выборка для сравнения, основная метрика macro-F1, дополнительные accuracy и balanced accuracy. Графики показывают качество и время fit.
+
+Holdout, по которому выбирается победитель, не является независимой финальной оценкой после выбора. При равной macro-F1 применяется алфавитное имя, а не заявление о превосходстве. Малый набор и одно разбиение ограничивают надёжность.
+
+Источник: UCI Wine, https://doi.org/10.24432/C5PC7J , CC BY 4.0. Только учебный проект, не для production.

@@ -1,0 +1,72 @@
+{
+  "checked_at_utc": "2026-12-04T20:38:14.996223+00:00",
+  "job_id": "bt1p9g344r9to9cb8kp2",
+  "execution_id": "8068b3a4-1c4e-4fde-b6d7-a9b1d35b616f",
+  "all_objects_get_and_md5_verified": true,
+  "cli_outputs_match_s3": true,
+  "artifacts": [
+    {
+      "key": "pr14/model.joblib",
+      "public_url": "https://storage.yandexcloud.net/lecture101/educational-model-deployment/course/pr14/model.joblib",
+      "bytes": 2526,
+      "etag": "b6a0bfdcbebcaeef9264e5830de03217",
+      "sha256": "b4027f541364608746320a294327e54327c515bbc38b1397c7e5c5e97594530a"
+    },
+    {
+      "key": "pr14/summary.json",
+      "public_url": "https://storage.yandexcloud.net/lecture101/educational-model-deployment/course/pr14/summary.json",
+      "bytes": 2256,
+      "etag": "96de963e46d5466f9674e5f66412778b",
+      "sha256": "a89c76ac468dc61f00bfd2876bd0ad797e4a57720185410776d773124992e321"
+    },
+    {
+      "key": "pr15/comparison.csv",
+      "public_url": "https://storage.yandexcloud.net/lecture101/educational-model-deployment/course/pr15/comparison.csv",
+      "bytes": 243,
+      "etag": "3d97381c12c41a6675e6a78a771f1619",
+      "sha256": "9a1b2f6c08ba7b0ac647ea0a20efdbe8544f6217b0f02dd6c10b4cbac07be775"
+    },
+    {
+      "key": "pr15/quality.png",
+      "public_url": "https://storage.yandexcloud.net/lecture101/educational-model-deployment/course/pr15/quality.png",
+      "bytes": 38159,
+      "etag": "3fc6cad01d0ff9517d5890233b3a9f79",
+      "sha256": "2a9a7a5aed921eb3f1a1b9aeb77d1c7f3516361fef65e6dc55bdd2a15b3220bd"
+    },
+    {
+      "key": "pr15/fit_time.png",
+      "public_url": "https://storage.yandexcloud.net/lecture101/educational-model-deployment/course/pr15/fit_time.png",
+      "bytes": 38452,
+      "etag": "1a7609f3945746c1ef94c34786f6bc57",
+      "sha256": "edcae6d4aec077d06570e7678c5eb17e872ce0c43450baa4ad6ec805f6650490"
+    },
+    {
+      "key": "pr15/best_model.joblib",
+      "public_url": "https://storage.yandexcloud.net/lecture101/educational-model-deployment/course/pr15/best_model.joblib",
+      "bytes": 2526,
+      "etag": "b6a0bfdcbebcaeef9264e5830de03217",
+      "sha256": "b4027f541364608746320a294327e54327c515bbc38b1397c7e5c5e97594530a"
+    },
+    {
+      "key": "pr15/summary.json",
+      "public_url": "https://storage.yandexcloud.net/lecture101/educational-model-deployment/course/pr15/summary.json",
+      "bytes": 1402,
+      "etag": "fb282ead65c74ab69479f008e9307008",
+      "sha256": "b0b270c2c44e47b84189b6ddd7fe4d085c4e8ce2ee5fe465817c9dc8c481ea7c"
+    },
+    {
+      "key": "pr14/executed.ipynb",
+      "public_url": "https://storage.yandexcloud.net/lecture101/educational-model-deployment/course/pr14/executed.ipynb",
+      "bytes": 12385,
+      "etag": "36ba1491e20bcef9474e62c57f7d6cee",
+      "sha256": "92de2078c2258125f2715b7e3f2ac540e602f2fe069e528a5f2b09600e34dcf3"
+    },
+    {
+      "key": "pr15/executed.ipynb",
+      "public_url": "https://storage.yandexcloud.net/lecture101/educational-model-deployment/course/pr15/executed.ipynb",
+      "bytes": 118397,
+      "etag": "a3d94ba10d37c2f65873bbd25e087bac",
+      "sha256": "c14e2549833114882704e0cb5ebd09d20a5879dc1a4867ebf90d29bf3ea6d25d"
+    }
+  ]
+}

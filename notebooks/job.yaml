@@ -1,0 +1,27 @@
+name: educational-pr14-pr15-rerun
+desc: "Учебный проект: повторное выполнение практик 14–15, реальные ipynb outputs; CPU only, not production."
+cmd: python3 job_entrypoint.py
+inputs:
+  - cloud_runner.py
+  - educational_model_deployment_runtime.json
+outputs:
+  - work/educational_pr14_datasphere.executed.ipynb
+  - work/educational_pr15_datasphere.executed.ipynb
+  - work/execution_receipt.json
+  - work/educational_model_deployment/pr14_model.joblib
+  - work/educational_model_deployment/pr14_summary.json
+  - work/educational_model_deployment/pr15_comparison.csv
+  - work/educational_model_deployment/pr15_quality.png
+  - work/educational_model_deployment/pr15_fit_time.png
+  - work/educational_model_deployment/pr15_best_model.joblib
+  - work/educational_model_deployment/pr15_summary.json
+env:
+  python:
+    type: manual
+    version: "3.11"
+    requirements-file: job_requirements.txt
+cloud-instance-types:
+  - c1.4
+graceful-shutdown:
+  signal: SIGTERM
+  timeout: 15s

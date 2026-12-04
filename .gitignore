@@ -14,3 +14,6 @@ screenshots/
 !reports/pr05/screenshots/**
 educational_model_deployment_runtime.json
 wine.csv
+notebooks/launch.json
+notebooks/downloaded/
+notebooks/work/

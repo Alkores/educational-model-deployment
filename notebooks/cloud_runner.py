@@ -15,9 +15,10 @@ import nbformat
 from nbclient import NotebookClient
 from jupyter_client.kernelspec import KernelSpecManager
 
-PROJECT = Path('/project')
-CONFIG = PROJECT/'educational_model_deployment_runtime.json'
-assert PROJECT.is_dir() and CONFIG.is_file(), 'Run inside the prepared DataSphere project, not on the local PC.'
+PROJECT = Path(os.environ.get('EDUCATIONAL_WORKDIR', '/project')).resolve()
+CONFIG = Path(os.environ.get('EDUCATIONAL_RUNTIME_PATH', str(PROJECT/'educational_model_deployment_runtime.json')))
+EXECUTOR = os.environ.get('EDUCATIONAL_EXECUTOR', 'nbclient inside Yandex DataSphere Dedicated CPU')
+assert PROJECT.is_dir() and CONFIG.is_file(), 'Run inside the prepared DataSphere environment, not on the local PC.'
 KernelSpecManager().get_kernel_spec('python3')  # Fail rather than install or silently change the toolchain.
 runtime = json.loads(CONFIG.read_text())
 SOURCE_BASE = 'https://storage.yandexcloud.net/'+runtime['bucket']+'/'+runtime['prefix'].strip('/')+'/'
@@ -79,7 +80,7 @@ for n in (14, 15):
     assert all(o.output_type!='error' for c in code_cells for o in c.outputs)
     notebook.metadata['cloud_execution'] = {
         'execution_id': RUN_ID, 'executed_at_utc': datetime.now(timezone.utc).isoformat(),
-        'project': 'lecture10', 'executor': 'nbclient inside Yandex DataSphere Dedicated CPU',
+        'project': 'lecture10', 'executor': EXECUTOR,
         'source_sha256': source_sha,
     }
     serialized = nbformat.writes(notebook)
@@ -89,5 +90,9 @@ for n in (14, 15):
     export.write_text(serialized, encoding='utf-8')
     upload_verified(export, f'pr{n}/executed.ipynb')
 CONFIG.unlink(missing_ok=True)
+receipt = {'execution_id': RUN_ID, 'completed_at_utc': datetime.now(timezone.utc).isoformat(),
+           'executor': EXECUTOR, 'project': 'lecture10', 'python': platform.python_version(),
+           'practices': [14,15], 'status': 'SUCCESS', 'real_kernel_outputs': True}
+(PROJECT/'execution_receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2),encoding='utf-8')
 print('SUCCESS: both practices executed and exported with real outputs. Execution ID:', RUN_ID, flush=True)
-print('Stop this paid CPU VM now. Runtime capabilities have been deleted from the project.', flush=True)
+print('Runtime working copy removed. Jobs releases its compute resources after this process exits.', flush=True)

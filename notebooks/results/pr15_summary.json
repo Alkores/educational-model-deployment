@@ -1,0 +1,43 @@
+{
+  "execution_id": "8068b3a4-1c4e-4fde-b6d7-a9b1d35b616f",
+  "executed_at_utc": "2026-12-04T13:43:26.483819+00:00",
+  "educational": true,
+  "execution_environment": "Yandex DataSphere Jobs project lecture10 (c1.4 CPU)",
+  "source": "https://storage.yandexcloud.net/lecture101/educational-model-deployment/course/data/wine.csv",
+  "primary_metric": "f1_macro",
+  "additional_metrics": [
+    "accuracy",
+    "balanced_accuracy"
+  ],
+  "best_model": "LogisticRegression",
+  "tie_break": "alphabetical model name",
+  "train_n": 133,
+  "test_n": 45,
+  "seed": 42,
+  "python": "3.11.13",
+  "sklearn": "1.2.2",
+  "comparison": [
+    {
+      "model": "LogisticRegression",
+      "accuracy": 1.0,
+      "f1_macro": 1.0,
+      "balanced_accuracy": 1.0,
+      "fit_seconds": 0.009203929999785032
+    },
+    {
+      "model": "RandomForestClassifier",
+      "accuracy": 1.0,
+      "f1_macro": 1.0,
+      "balanced_accuracy": 1.0,
+      "fit_seconds": 0.13635224799963908
+    },
+    {
+      "model": "SVC",
+      "accuracy": 0.9777777777777777,
+      "f1_macro": 0.9764982373678026,
+      "balanced_accuracy": 0.9722222222222222,
+      "fit_seconds": 0.003820027000074333
+    }
+  ],
+  "conclusion": "Best according to macro-F1 on the common holdout; if tied, alphabetical choice, not evidence of superiority. Small UCI sample and one split limit reliability; this selection set is not an independent final test."
+}
