@@ -1,0 +1,35 @@
+{
+  "Pr05_Wine_LogisticRegression": {
+    "champion": 2
+  },
+  "Pr05_Wine_SVC": {
+    "challenger": 2
+  },
+  "Pr05_Wine_KNeighborsClassifier": {
+    "challenger": 1
+  },
+  "Pr05_Wine_DecisionTreeClassifier": {
+    "challenger": 1
+  },
+  "Pr05_Wine_RandomForestClassifier": {
+    "challenger": 1
+  },
+  "Pr05_Wine_ExtraTreesClassifier": {
+    "challenger": 1
+  },
+  "Pr05_Wine_GradientBoostingClassifier": {
+    "challenger": 1
+  },
+  "Pr05_Wine_AdaBoostClassifier": {
+    "challenger": 1
+  },
+  "Pr05_Wine_GaussianNB": {
+    "challenger": 1
+  },
+  "Pr05_Wine_LinearDiscriminantAnalysis": {
+    "challenger": 1
+  },
+  "Pr05_Wine_QuadraticDiscriminantAnalysis": {
+    "challenger": 1
+  }
+}

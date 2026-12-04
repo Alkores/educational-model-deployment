@@ -1,0 +1,143 @@
+3.16.1
+GenAI
+Model training
+Pr05_UCI_Wine
+Overview
+Training runs
+Observability
+Traces
+Sessions
+Evaluation
+Judges
+Review
+Datasets
+Evaluation runs
+Prompts & versions
+Playground
+Prompts
+Agent versions
+AI Gateway
+New
+Docs
+Settings
+Experiments
+Pr05_UCI_Wine
+Training runs
+Views
+All time
+State:
+Active
+Datasets
+Sort: Created
+Columns
+Group by
+New run
+Run Name
+Created
+Metrics
+Duration
+fit_seconds
+validation_accuracy
+validation_balanced_accuracy
+validation_f1_macro
+Pin run
+#93320b
+QuadraticDiscriminantAnalysis
+3 hours ago
+Pin run
+#be501e
+LinearDiscriminantAnalysis
+3 hours ago
+Pin run
+#de7921
+GaussianNB
+3 hours ago
+Pin run
+#1f272d
+AdaBoostClassifier
+3 hours ago
+Pin run
+#115026
+GradientBoostingClassifier
+3 hours ago
+Pin run
+#445461
+ExtraTreesClassifier
+3 hours ago
+Pin run
+#2272b4
+RandomForestClassifier
+3 hours ago
+Pin run
+#8acaff
+DecisionTreeClassifier
+3 hours ago
+Pin run
+#4299e0
+KNeighborsClassifier
+3 hours ago
+Pin run
+#f2be88
+SVC
+3 hours ago
+Pin run
+#be501e
+LogisticRegression
+3 hours ago
+163ms
+0.0045418000081554055
+1
+1
+1
+168ms
+0.00588049998623319
+0.9722222222222222
+0.9761904761904763
+0.974320987654321
+161ms
+0.001442899985704571
+0.9444444444444444
+0.9484126984126985
+0.9484126984126985
+207ms
+0.037147299997741356
+0.9722222222222222
+0.9761904761904763
+0.974320987654321
+305ms
+0.13124980000429787
+0.8055555555555556
+0.8079365079365078
+0.8077461269365317
+355ms
+0.0450544000195805
+0.9722222222222222
+0.9761904761904763
+0.974320987654321
+243ms
+0.05841980001423508
+0.9722222222222222
+0.9761904761904763
+0.974320987654321
+163ms
+0.002793300023768097
+0.9722222222222222
+0.9722222222222222
+0.9740129935032483
+171ms
+0.002491299994289875
+0.9444444444444444
+0.9523809523809524
+0.9451526251526251
+168ms
+0.002492500003427267
+1
+1
+1
+5.2s
+0.0064937999995891005
+1
+1
+1
+Show more columns (19 total)
+11 matching runs

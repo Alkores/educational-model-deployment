@@ -1,0 +1,53 @@
+3.16.1
+GenAI
+Model training
+Pr05_UCI_Wine
+Overview
+Training runs
+Observability
+Traces
+Sessions
+Evaluation
+Judges
+Review
+Datasets
+Evaluation runs
+Prompts & versions
+Playground
+Prompts
+Agent versions
+AI Gateway
+New
+Docs
+Settings
+Registered Models
+Pr05_Wine_LogisticRegression
+Created Time
+:
+12/04/2026, 12:32:57 PM
+Last Modified
+:
+12/04/2026, 12:33:19 PM
+Description
+Edit
+Tags
+Versions
+Compare
+New model registry UI
+Version
+Registered at
+Created by
+Tags
+Aliases
+Description
+Version 2
+12/04/2026, 12:33:19 PM
+Add
+@ champion
+Version 1
+12/04/2026, 12:32:57 PM
+Add
+Add
+Previous
+Next
+25 / page

@@ -10,5 +10,7 @@ __pycache__/
 *.tar.gz
 .streamlit/secrets.toml
 screenshots/
+!reports/pr05/screenshots/
+!reports/pr05/screenshots/**
 educational_model_deployment_runtime.json
 wine.csv

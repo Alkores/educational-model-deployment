@@ -1,0 +1,129 @@
+3.16.1
+GenAI
+Model training
+Pr05_UCI_Wine
+Overview
+Training runs
+Observability
+Traces
+Sessions
+Evaluation
+Judges
+Review
+Datasets
+Evaluation runs
+Prompts & versions
+Playground
+Prompts
+Agent versions
+AI Gateway
+New
+Docs
+Settings
+Pr05_UCI_Wine
+Runs
+LogisticRegression
+Overview
+Model metrics
+System metrics
+Traces
+Artifacts
+Description
+No description
+Metrics (8)
+Metric
+Value
+Models
+validation_accuracy
+1
+model
+validation_f1_macro
+1
+model
+validation_balanced_accuracy
+1
+model
+fit_seconds
+0.0064937999995891005
+model
+predict_seconds
+0.0007163999835029244
+model
+test_accuracy
+0.9722222222222222
+model
+test_f1_macro
+0.9751724137931035
+model
+test_balanced_accuracy
+0.9777777777777779
+model
+Parameters (5)
+Parameter
+Value
+random_state
+42
+train_n
+106
+validation_n
+36
+test_n
+36
+estimator
+LogisticRegression
+Logged models (1)
+Model attributes
+No dataset
+Type
+Step
+Model name
+Status
+Created
+Registered models
+Dataset
+validation_accuracy
+validation_f1_macro
+validation_balanced_accuracy
+Output
+0
+#5f7281
+model
+Ready
+3 hours ago
+Pr05_Wine_LogisticRegression
+-
+1
+1
+1
+0.0064937999995891005
+About this run
+Created at
+12/04/2026, 12:33:16 PM
+Created by
+sirofim
+Experiment ID
+1
+Status
+Finished
+Run ID
+6bb7de5c09a445fab98ef354e12b2f6d
+Duration
+5.2s
+Source
+run_experiment.py
+Registered prompts
+—
+Datasets
+None
+Tags
+source
+: https://archive.ics.uci.edu/dataset/109/wine
+selection_metric
+: validation_f1_macro
+data_origin
+: sklearn bundled UCI Wine (real measurements)
+role
+: champion
+Registered models
+Pr05_Wine_LogisticRegression
+v2

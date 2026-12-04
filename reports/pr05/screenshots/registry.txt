@@ -1,0 +1,100 @@
+3.16.1
+GenAI
+Model training
+Pr05_UCI_Wine
+Overview
+Training runs
+Observability
+Traces
+Sessions
+Evaluation
+Judges
+Review
+Datasets
+Evaluation runs
+Prompts & versions
+Playground
+Prompts
+Agent versions
+AI Gateway
+New
+Docs
+Settings
+Registered Models
+Create Model
+Name
+Latest version
+Aliased versions
+Created by
+Last modified
+Tags
+Pr05_Wine_AdaBoostClassifier
+Version 1
+@ challenger
+: Version 1
+12/04/2026, 12:33:21 PM
+—
+Pr05_Wine_DecisionTreeClassifier
+Version 1
+@ challenger
+: Version 1
+12/04/2026, 12:33:20 PM
+—
+Pr05_Wine_ExtraTreesClassifier
+Version 1
+@ challenger
+: Version 1
+12/04/2026, 12:33:20 PM
+—
+Pr05_Wine_GaussianNB
+Version 1
+@ challenger
+: Version 1
+12/04/2026, 12:33:21 PM
+—
+Pr05_Wine_GradientBoostingClassifier
+Version 1
+@ challenger
+: Version 1
+12/04/2026, 12:33:20 PM
+—
+Pr05_Wine_KNeighborsClassifier
+Version 1
+@ challenger
+: Version 1
+12/04/2026, 12:33:19 PM
+—
+Pr05_Wine_LinearDiscriminantAnalysis
+Version 1
+@ challenger
+: Version 1
+12/04/2026, 12:33:21 PM
+—
+Pr05_Wine_LogisticRegression
+Version 2
+@ champion
+: Version 2
+12/04/2026, 12:33:19 PM
+—
+Pr05_Wine_QuadraticDiscriminantAnalysis
+Version 1
+@ challenger
+: Version 1
+12/04/2026, 12:33:21 PM
+—
+Pr05_Wine_RandomForestClassifier
+Version 1
+@ challenger
+: Version 1
+12/04/2026, 12:33:20 PM
+—
+Pr05_Wine_SVC
+Version 2
+@ challenger
+: Version 2
+12/04/2026, 12:33:19 PM
+—
+New model registry UI
+Previous
+Next
+25 / page

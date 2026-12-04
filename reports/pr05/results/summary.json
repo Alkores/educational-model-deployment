@@ -1,0 +1,32 @@
+{
+  "champion": "LogisticRegression",
+  "run_id": "6bb7de5c09a445fab98ef354e12b2f6d",
+  "experiment_id": "1",
+  "registry_name": "Pr05_Wine_LogisticRegression",
+  "version": 2,
+  "test_metrics": {
+    "accuracy": 0.9722222222222222,
+    "f1_macro": 0.9751724137931035,
+    "balanced_accuracy": 0.9777777777777779
+  },
+  "n": 178,
+  "n_features": 13,
+  "train": 106,
+  "validation": 36,
+  "test": 36,
+  "class_counts": {
+    "0": 59,
+    "1": 71,
+    "2": 48
+  },
+  "seed": 42,
+  "sha256_csv": "2cce9d95d7d95165a591b84741d15d3300f6862a135a28e3601249d42f303056",
+  "python": "3.13.13",
+  "packages": {
+    "scikit-learn": "1.9.0",
+    "mlflow": "3.16.1",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6",
+    "matplotlib": "3.11.2"
+  }
+}

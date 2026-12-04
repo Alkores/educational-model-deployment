@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import subprocess
 
-NAMES=['pr14/model.joblib','pr14/summary.json','pr15/comparison.csv','pr15/quality.png','pr15/fit_time.png','pr15/best_model.joblib','pr15/summary.json']
+NAMES=['pr14/model.joblib','pr14/summary.json','pr15/comparison.csv','pr15/quality.png','pr15/fit_time.png','pr15/best_model.joblib','pr15/summary.json','pr14/executed.ipynb','pr15/executed.ipynb']
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

@@ -1,0 +1,1 @@
+PASS: 11 finished runs; aliases checked against registry; saved champion reloaded; all 36 test predictions reproduced; macro-F1 recomputed; split disjointness checked.
