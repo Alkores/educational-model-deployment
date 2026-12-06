@@ -1,0 +1,11 @@
+{
+  "url": "https://educational-housing-cascade.streamlit.app/",
+  "checked_at_utc": "2026-12-06T10:13:57.539058+00:00",
+  "source_practice": 11,
+  "entrypoint": "housing_app.py",
+  "anonymous_new_browser": true,
+  "manual_prediction": "PASS",
+  "csv_prediction": "PASS",
+  "invalid_csv_rejected": "PASS",
+  "educational_label": "PASS"
+}

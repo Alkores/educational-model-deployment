@@ -1,0 +1,13 @@
+{
+  "source_practice": 11,
+  "deployment_practice": 12,
+  "entrypoint": "housing_app.py",
+  "source_first_commit": "a04ad0badc24388beadb02c7a673107e7aa72793",
+  "source_sha256": "7f9961b1e273730f670cc42608d422c396753187691f0e94f93145541ce6f63c",
+  "unchanged_from_pr11": true,
+  "branch": "main",
+  "python": "3.13",
+  "url": "https://educational-housing-cascade.streamlit.app/",
+  "wine_pr13_preserved_url": "https://educational-wine-ml-lab.streamlit.app/",
+  "checked_at_utc": "2026-12-06T10:15:19.827647+00:00"
+}
